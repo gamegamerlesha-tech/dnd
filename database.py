@@ -1,18 +1,17 @@
 import psycopg2
 
-connection = psycopg2.connect(
+db = psycopg2.connect(
     database="dnd",
-    user="lesha111",
-    password="111",
-    host="localhost",
+    user="lesha222",
+    password=input("Пароль:78768 "),
+    host="127.0.0.1",
     port="5432"
 )
 
-cursor = connection.cursor()
-cursor.execute("SELECT * FROM dnd")
+cur = db.cursor()
+cur.execute("SELECT * FROM dnd")
 
-for character in cursor.fetchall():
-    print(character)
+print(cur.fetchall())
 
-cursor.close()
-connection.close()
+cur.close()
+db.close()
